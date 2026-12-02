@@ -78,19 +78,28 @@ li:hover {
     border-style: solid;
     border-color:white;
     border-radius: 15px;
-    border-right: 3px solid currentColor;
     padding-right: 4px;
     padding: 10px;
+    align-items: center;
+}
+
+.cp::after {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    margin-left: 6px;
+    background-color: currentColor;
     animation: blinkCursor 0.75s step-end infinite;
 }
 
 @keyframes blinkCursor {
     0%, 100% {
-        border-color: currentColor;
+        opacity: 1;
     }
 
     50% {
-        border-color: transparent;
+        opacity: 0;
     }
 }
 
