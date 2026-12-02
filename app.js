@@ -37,3 +37,32 @@ document.getElementById("fpet-gh").addEventListener("click", () => {
 document.querySelectorAll(".unavailable").forEach(button => {
     button.disabled = true;
 });
+
+const cpSpan = document.querySelector(".cp");
+const words = ["CreatorPoints", "Shrestangsu Dutta", "a Hacker", "a Game Developer", "a Tech Enthusiast", "The Mastermind"];
+let wordIndex = 0;
+let charIndex = words[0].length;
+let isDeleting = true;
+
+function typeEffect() {
+    const currentWord = words[wordIndex];
+    if (isDeleting) {
+        charIndex--;
+        cpSpan.textContent = currentWord.substring(0, charIndex);
+    } else {
+        charIndex++;
+        cpSpan.textContent = currentWord.substring(0, charIndex);
+    }
+    let typeSpeed = isDeleting ? 60 : 110;
+    if (!isDeleting && charIndex === currentWord.length) {
+        typeSpeed = 1500;
+        isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        typeSpeed = 400;
+    }
+    setTimeout(typeEffect, typeSpeed);
+}
+
+setTimeout(typeEffect, 1500);
